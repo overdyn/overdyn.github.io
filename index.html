@@ -46,7 +46,7 @@ nav a.l:hover{color:var(--ink);background:var(--card-h)}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px);gap:24px;align-items:center;padding:72px 0 56px}
 .status{display:inline-flex;align-items:center;gap:10px;padding:7px 16px 7px 12px;border:1px solid var(--line2);border-radius:99px;background:var(--card);font-size:14px;color:var(--mute);margin-bottom:26px}
 .status i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
-h1{font-size:clamp(40px,5.4vw,70px);line-height:1.03;letter-spacing:-.04em;font-weight:800}
+h1{font-size:clamp(38px,5vw,64px);line-height:1.03;letter-spacing:-.04em;font-weight:800}
 h1 em{font-style:normal;color:var(--accent)}
 .lead{color:var(--mute);font-size:19px;max-width:29em;margin:26px 0 36px}
 .actions{display:flex;gap:12px;flex-wrap:wrap}
@@ -179,7 +179,7 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <div class="hero">
   <div>
     <div class="status"><i></i>Принимаю заказы</div>
-    <h1>Плагины для Minecraft, которые <em>работают</em> на живых серверах</h1>
+    <h1>Плагины для Minecraft от идеи до <em>релиза</em></h1>
     <p class="lead">Пишу на Java и Kotlin для Paper, Folia, Velocity и BungeeCord. Кланы, аукционы, кейсы, авторизация и библиотека, на которой всё это держится.</p>
     <div class="actions"><a class="btn main" href="#contact">Обсудить задачу <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a><a class="btn ghost" href="#projects">Смотреть проекты</a></div>
     <div class="facts"><div><b>16</b><span>репозиториев</span></div><div><b>2500+</b><span>коммитов</span></div><div><b>1.8–1.21</b><span>версии Minecraft</span></div></div>
@@ -282,9 +282,9 @@ function slab(){
     o.push(`<line x1="${P(g,0,t)[0]}" y1="${P(g,0,t)[1]}" x2="${P(g,n,t)[0]}" y2="${P(g,n,t)[1]}" stroke="#7dd3fc" stroke-opacity=".16"/>`);
     o.push(`<line x1="${P(0,g,t)[0]}" y1="${P(0,g,t)[1]}" x2="${P(n,g,t)[0]}" y2="${P(n,g,t)[1]}" stroke="#7dd3fc" stroke-opacity=".16"/>`);
   }
-  const [a,b]=P(0,n,t/2);
-  o.push(`<text class="slabt" x="${a+22}" y="${b+4}" transform="rotate(0)">pnLibrary</text>`);
-  o.push(`<text class="slabs" x="${a+22}" y="${b+19}">общая основа для всех плагинов</text>`);
+  const [a,b]=P(2.5,n,0);
+  o.push(`<text class="slabt" x="${a}" y="${b+38}" text-anchor="middle">pnLibrary</text>`);
+  o.push(`<text class="slabs" x="${a}" y="${b+56}" text-anchor="middle">общая основа для всех плагинов</text>`);
   return `<g class="cube" data-id="pnLibrary" style="cursor:pointer">${o.join('')}</g>`;
 }
 const std=[
@@ -295,8 +295,8 @@ const std=[
  {id:'pnChat',label:'pnChat',c:'#60a5fa',i:3.2,j:3.0,k:.38,s:1.2,h:.85}
 ].sort((a,b)=>(a.i+a.j)-(b.i+b.j));
 const flo=[
- {id:'pnAuth',label:'pnAuth',c:'#f87171',i:3.5,j:1.95,k:2.7,s:.9,h:.9,cls:'fl'},
- {id:'pnCaptcha',label:'pnCaptcha',c:'#fb923c',i:.6,j:1.95,k:2.7,s:.9,h:.9,cls:'fl b'}
+ {id:'pnAuth',label:'pnAuth',c:'#f87171',i:1.7,j:0,k:3.3,s:.9,h:.9,cls:'fl'},
+ {id:'pnCaptcha',label:'pnCaptcha',c:'#fb923c',i:0,j:1.7,k:3.3,s:.9,h:.9,cls:'fl b'}
 ];
 let svg=`<svg viewBox="0 0 640 560" role="img"><title>Плагины pnFolder стоят на общей библиотеке pnLibrary</title>`;
 svg+=slab();
