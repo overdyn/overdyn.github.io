@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>overdyn — разработчик плагинов для Minecraft</title>
+<meta name="description" content="Разработка плагинов для Paper, Folia, Velocity и BungeeCord. Кланы, аукционы, кейсы, авторизация, библиотеки. Портфолио overdyn.">
+<meta property="og:title" content="overdyn — разработчик плагинов для Minecraft">
+<meta property="og:description" content="Плагины для Paper/Folia/Velocity: от идеи до релиза. 16 проектов, 2500+ коммитов.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%235865F2'/><text x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='monospace' font-weight='700'>od</text></svg>">
+<style>
+:root{--bg:#0b0d12;--card:#12151d;--line:#222736;--txt:#e7eaf2;--mut:#8b93a7;--a:#5865f2;--b:#2ea44f}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit;text-decoration:none}
+.w{max-width:1040px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:5;backdrop-filter:blur(12px);background:#0b0d12cc;border-bottom:1px solid var(--line)}
+nav .w{display:flex;justify-content:space-between;align-items:center;height:60px}
+.logo{font-weight:700;letter-spacing:.3px}.logo b{color:var(--a)}
+nav ul{display:flex;gap:22px;list-style:none;color:var(--mut);font-size:15px}
+nav ul a:hover{color:var(--txt)}
+.hero{padding:96px 0 70px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-200px -100px auto auto;width:640px;height:640px;background:radial-gradient(circle,#5865f240,transparent 65%);z-index:-1}
+.hero:after{content:"";position:absolute;left:-200px;top:120px;width:520px;height:520px;background:radial-gradient(circle,#2ea44f2a,transparent 65%);z-index:-1}
+.tag{display:inline-block;padding:5px 14px;border:1px solid var(--line);border-radius:99px;color:var(--mut);font-size:14px;margin-bottom:22px}
+h1{font-size:clamp(36px,6vw,64px);line-height:1.08;letter-spacing:-1.5px;max-width:800px}
+h1 span{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);font-size:19px;max-width:640px;margin:22px 0 34px}
+.btn{display:inline-block;padding:13px 24px;border-radius:12px;font-weight:600;margin:0 10px 10px 0;transition:.2s}
+.p{background:var(--a)}.p:hover{filter:brightness(1.15);transform:translateY(-2px)}
+.s{border:1px solid var(--line);background:var(--card)}.s:hover{border-color:var(--a)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.stat b{display:block;font-size:32px;letter-spacing:-1px}
+.stat span{color:var(--mut);font-size:14px}
+section{padding:72px 0}
+h2{font-size:32px;letter-spacing:-.8px;margin-bottom:8px}
+.sub{color:var(--mut);margin-bottom:34px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;transition:.2s;display:block}
+a.card:hover{border-color:var(--a);transform:translateY(-3px)}
+.card h3{font-size:18px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card p{color:var(--mut);font-size:15px}
+.badge{font-size:12px;font-weight:600;color:#9fa8ff;background:#5865f21f;border-radius:99px;padding:3px 10px;white-space:nowrap}
+.meta{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.meta i{font-style:normal;border:1px solid var(--line);border-radius:8px;padding:2px 9px}
+.ico{font-size:26px;margin-bottom:10px}
+.feat{border-color:#5865f2;background:linear-gradient(160deg,#5865f21c,var(--card))}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.step{counter-increment:s}
+.step:before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--a);font-weight:700;margin-bottom:12px}
+.tech{display:flex;flex-wrap:wrap;gap:10px}
+.tech span{background:var(--card);border:1px solid var(--line);padding:8px 16px;border-radius:10px}
+.cta{text-align:center;background:linear-gradient(135deg,#5865f233,#2ea44f26);border:1px solid var(--line);border-radius:24px;padding:56px 24px}
+.cta h2{margin-bottom:12px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mut);font-size:14px;text-align:center}
+@media(max-width:720px){nav ul{display:none}.stats{grid-template-columns:1fr 1fr}.hero{padding-top:60px}}
+</style>
+</head>
+<body>
+<nav><div class="w"><a class="logo" href="#"><b>od</b>/overdyn</a>
+<ul><li><a href="#services">Услуги</a></li><li><a href="#projects">Проекты</a></li><li><a href="#process">Как работаю</a></li><li><a href="#contact">Контакты</a></li></ul></div></nav>
+
+<header class="hero"><div class="w">
+<span class="tag">● Принимаю заказы</span>
+<h1>Плагины для Minecraft-серверов — <span>от идеи до релиза</span></h1>
+<p class="lead">Я разрабатываю плагины для Paper, Folia, Velocity и BungeeCord. Пишу на Java и Kotlin. Мои плагины уже работают на живых серверах и обновляются через собственную библиотеку.</p>
+<a class="btn p" href="#contact">Обсудить проект</a><a class="btn s" href="#projects">Смотреть работы</a>
+<div class="stats">
+<div class="stat"><b>16</b><span>плагинов и библиотек</span></div>
+<div class="stat"><b>2500+</b><span>коммитов в экосистеме pnFolder</span></div>
+<div class="stat"><b>1.8 → 1.21</b><span>поддерживаемые версии</span></div>
+<div class="stat"><b>Folia</b><span>готовность к многопоточности</span></div>
+</div></div></header>
+
+<section id="services"><div class="w">
+<h2>Что я делаю</h2><p class="sub">Берусь за задачи любого размера — от небольшой правки до проекта «под ключ».</p>
+<div class="grid">
+<div class="card"><div class="ico">🧩</div><h3>Плагины на заказ</h3><p>Режимы, механики, GUI-меню, экономика, кланы, кейсы, квесты. Всё под ваш сервер и ваши правила.</p></div>
+<div class="card"><div class="ico">🔄</div><h3>Перенос на новые версии</h3><p>Обновлю старый плагин до актуальной версии Paper, исправлю устаревший API, добавлю совместимость с Folia.</p></div>
+<div class="card"><div class="ico">🛠️</div><h3>Доработка и баги</h3><p>Найду причину лагов и ошибок, исправлю чужой плагин, добавлю нужные функции.</p></div>
+<div class="card"><div class="ico">🚀</div><h3>Запуск сервера под ключ</h3><p>Подберу и настрою набор плагинов, ядро, права, защиту от ботов и авторизацию.</p></div>
+</div></div></section>
+
+<section id="projects"><div class="w">
+<h2>Проекты</h2><p class="sub">Экосистема <b>pnFolder</b>: плагины, которые работают вместе на общей библиотеке. Вся история разработки открыта на GitHub.</p>
+<div class="grid">
+<a class="card feat" href="https://github.com/pnFolder/pnLibrary"><h3>pnLibrary <span class="badge">основа</span></h3><p>Общая библиотека для Bukkit, Paper, Folia, BungeeCord и Velocity: обновления с откатом, диагностика, метрики, команды, меню, валюта.</p><div class="meta"><i>Java</i><i>1670+ коммитов</i></div></a>
+<a class="card" href="https://github.com/pnFolder/pnClans"><h3>pnClans <span class="badge">Paper</span></h3><p>Кланы: роли, казна, дома, склад, прокачка, PvP и клановый чат в одном меню.</p><div class="meta"><i>Kotlin</i><i>180+ коммитов</i></div></a>
+<a class="card" href="https://github.com/pnFolder/pnAuth"><h3>pnAuth <span class="badge">Proxy</span></h3><p>Авторизация для BungeeCord и Velocity: регистрация, вход, встроенный PicoLimbo.</p><div class="meta"><i>Java</i><i>v2.0</i></div></a>
+<a class="card" href="https://github.com/pnFolder/pnCaptcha"><h3>pnCaptcha <span class="badge">Velocity</span></h3><p>3D CAPTCHA-шлюз перед входом на сервер: защита от ботов и атак.</p><div class="meta"><i>Kotlin</i><i>220+ коммитов</i></div></a>
+<a class="card" href="https://github.com/pnFolder/pnMarket"><h3>pnMarket <span class="badge">Paper</span></h3><p>GUI-аукцион: несколько валют, комиссии, наборы, настраиваемый интерфейс.</p><div class="meta"><i>Java</i><i>v1.2</i></div></a>
+<a class="card" href="https://github.com/pnFolder/pnCases"><h3>pnCases <span class="badge">Paper</span></h3><p>Кейсы с анимацией открытия, ключами и настройкой прямо в игре.</p><div class="meta"><i>Java</i><i>v1.6</i></div></a>
+<a class="card" href="https://github.com/pnFolder/pnBans"><h3>pnBans</h3><p>Модерация: баны, муты, предупреждения, история нарушений.</p><div class="meta"><i>Paper</i></div></a>
+<a class="card" href="https://github.com/pnFolder/pnChat"><h3>pnChat</h3><p>Чат: локальные и важные сообщения, гибкая настройка поведения.</p><div class="meta"><i>Paper</i></div></a>
+<a class="card" href="https://github.com/pnFolder/pnTrades"><h3>pnTrades</h3><p>Безопасный обмен предметами между игроками через GUI.</p><div class="meta"><i>Paper</i><i>Purpur</i></div></a>
+<a class="card" href="https://github.com/pnFolder/pnRelog"><h3>pnRelog</h3><p>Combat-tag и защита от выхода из боя. Работает на Folia.</p><div class="meta"><i>Paper</i><i>Folia</i></div></a>
+<a class="card" href="https://github.com/pnFolder/pnNpcs"><h3>pnNpcs</h3><p>NPC: игроки, жители, мобы, меню, торговля и действия по клику, Java API.</p><div class="meta"><i>1.16.5+</i></div></a>
+<a class="card" href="https://github.com/pnFolder"><h3>Ещё 5 проектов →</h3><p>pnRtp, pnSouls, pnRelics, pnSeller, pnBedWars и документация.</p><div class="meta"><i>github.com/pnFolder</i></div></a>
+</div></div></section>
+
+<section id="process"><div class="w">
+<h2>Как я работаю</h2><p class="sub">Просто и без сюрпризов.</p>
+<div class="steps">
+<div class="card step"><h3>Обсуждение</h3><p>Вы описываете задачу, я задаю уточняющие вопросы и называю срок и цену.</p></div>
+<div class="card step"><h3>Договорённость</h3><p>Фиксируем, что именно будет сделано. Цена не меняется по ходу работы.</p></div>
+<div class="card step"><h3>Разработка</h3><p>Показываю промежуточные версии, вы можете сразу проверять на тестовом сервере.</p></div>
+<div class="card step"><h3>Сдача и поддержка</h3><p>Передаю плагин с инструкцией и исправляю найденные ошибки после сдачи.</p></div>
+</div></div></section>
+
+<section><div class="w">
+<h2>Технологии</h2><p class="sub">С чем я работаю каждый день.</p>
+<div class="tech"><span>Java</span><span>Kotlin</span><span>Paper / Spigot</span><span>Folia</span><span>Velocity</span><span>BungeeCord</span><span>Gradle</span><span>Maven</span><span>Adventure</span><span>Brigadier</span><span>Vault</span><span>PlaceholderAPI</span><span>Git / GitHub</span></div>
+</div></section>
+
+<section id="contact"><div class="w"><div class="cta">
+<h2>Есть задача? Напишите</h2>
+<p class="sub">Расскажите, что нужно сделать. Отвечу и оценю сроки и стоимость.</p>
+<a class="btn p" href="https://discord.gg/rSxZAVW7uC">Написать в Discord</a>
+<a class="btn s" href="https://github.com/overdyn">GitHub</a>
+<a class="btn s" href="https://github.com/pnFolder">Организация pnFolder</a>
+</div></div></section>
+
+<footer><div class="w">© 2026 overdyn · Minecraft plugin developer</div></footer>
+</body>
+</html>
