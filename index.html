@@ -3,235 +3,275 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>overdyn — разработчик плагинов для Minecraft</title>
-<meta name="description" content="Плагины для Paper, Folia, Velocity и BungeeCord: кланы, аукционы, кейсы, авторизация, библиотеки. Портфолио overdyn.">
-<meta property="og:title" content="overdyn — разработчик плагинов для Minecraft">
-<meta property="og:description" content="16 проектов, 2500+ коммитов. Paper, Folia, Velocity.">
-<meta name="theme-color" content="#07080c">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop stop-color='%236d7bff'/><stop offset='1' stop-color='%2334d399'/></linearGradient></defs><rect width='64' height='64' rx='16' fill='url(%23g)'/><text x='32' y='43' font-size='30' text-anchor='middle' fill='white' font-family='monospace' font-weight='700'>od</text></svg>">
+<title>overdyn — плагины для Minecraft</title>
+<meta name="description" content="Разработка плагинов для Paper, Folia, Velocity и BungeeCord на Java и Kotlin. Кланы, аукционы, кейсы, авторизация и общая библиотека.">
+<meta property="og:title" content="overdyn — плагины для Minecraft">
+<meta property="og:description" content="16 репозиториев, 2500+ коммитов. Paper, Folia, Velocity.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23d8352a'/><path d='M6 22V10h8v12zm12 0V10h8v12z' fill='none' stroke='white' stroke-width='3'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#07080c;--card:#0e1017;--line:#1c2030;--txt:#eef0f7;--mut:#8a91a6;--a:#6d7bff;--b:#34d399;--r:20px}
+/* Идея: строгая техническая вёрстка. Левое выравнивание, списки вместо карточек, один акцент «редстоун». Схема экосистемы справа от заголовка. */
+:root{
+  --bg:#f4f5f2; --surface:#ffffff; --ink:#15171a; --mute:#656b73; --line:#dcdedb; --line2:#b9bcb7; --accent:#c92e24;
+  --display:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101214;--surface:#171a1d;--ink:#eceee9;--mute:#8e949b;--line:#25292d;--line2:#3a4046;--accent:#ff5a4d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101214;--surface:#171a1d;--ink:#eceee9;--mute:#8e949b;--line:#25292d;--line2:#3a4046;--accent:#ff5a4d;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--txt);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-body:before{content:"";position:fixed;inset:0;z-index:-2;background-image:radial-gradient(#ffffff14 1px,transparent 1px);background-size:28px 28px;mask-image:radial-gradient(ellipse at 50% 0,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 0,#000 20%,transparent 75%)}
-.orb{position:fixed;border-radius:50%;filter:blur(110px);z-index:-1;opacity:.5;animation:float 18s ease-in-out infinite}
-.o1{width:520px;height:520px;background:#6d7bff;top:-180px;right:-120px}
-.o2{width:440px;height:440px;background:#34d399;top:380px;left:-200px;opacity:.28;animation-delay:-6s}
-@keyframes float{50%{transform:translate(40px,60px) scale(1.12)}}
-a{color:inherit;text-decoration:none}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--display);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .w{max-width:1120px;margin:0 auto;padding:0 24px}
-nav{position:sticky;top:14px;z-index:10;margin:14px auto 0;max-width:1120px;padding:0 24px}
-nav .in{display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 20px;background:#0e1017b8;border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(16px)}
-.logo{font-weight:800;letter-spacing:-.3px}.logo b{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
-nav ul{display:flex;gap:6px;list-style:none;font-size:14.5px;color:var(--mut)}
-nav ul a{padding:7px 14px;border-radius:10px;transition:.2s}
-nav ul a:hover{background:#ffffff0d;color:var(--txt)}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:96px 0 40px}
-.tag{display:inline-flex;align-items:center;gap:9px;padding:6px 15px;border:1px solid var(--line);background:#0e1017;border-radius:99px;color:var(--mut);font-size:13.5px;margin-bottom:26px}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--b);box-shadow:0 0 0 0 #34d39966;animation:pulse 2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 9px #34d39900}}
-h1{font-size:clamp(38px,5.6vw,68px);line-height:1.04;letter-spacing:-2.2px;font-weight:800}
-.g{background:linear-gradient(100deg,var(--a),#a78bfa 45%,var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{color:var(--mut);font-size:18.5px;max-width:540px;margin:24px 0 34px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:14px;font-weight:600;margin:0 10px 10px 0;transition:.25s;font-size:15.5px}
-.p{background:linear-gradient(135deg,var(--a),#8b5cf6);box-shadow:0 10px 30px -8px #6d7bffaa}
-.p:hover{transform:translateY(-3px);box-shadow:0 16px 36px -8px #6d7bffcc}
-.s{border:1px solid var(--line);background:var(--card)}.s:hover{border-color:var(--a);transform:translateY(-3px)}
-.term{background:#0b0d14;border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 80px -30px #6d7bff55;overflow:hidden;transform:perspective(1200px) rotateY(-6deg) rotateX(3deg);transition:.5s}
-.term:hover{transform:none}
-.bar{display:flex;gap:7px;padding:14px 16px;border-bottom:1px solid var(--line);align-items:center}
-.bar i{width:11px;height:11px;border-radius:50%;background:#2a2f42}
-.bar span{margin-left:10px;color:var(--mut);font:12.5px ui-monospace,Consolas,monospace}
-pre{padding:20px 22px;font:13.5px/1.75 ui-monospace,"Cascadia Code",Consolas,monospace;color:#c9d1e8;overflow-x:auto;min-height:268px}
-.k{color:#c792ea}.f{color:#82aaff}.t{color:#34d399}.c{color:#5b6280}.n{color:#f78c6c}
-.cur:after{content:"▍";color:var(--a);animation:blink 1s steps(2) infinite}
-@keyframes blink{50%{opacity:0}}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:56px 0 0}
-.stat{background:linear-gradient(180deg,#12151e,var(--card));border:1px solid var(--line);border-radius:var(--r);padding:22px}
-.stat b{display:block;font-size:36px;letter-spacing:-1.5px;font-weight:800}
-.stat span{color:var(--mut);font-size:14px}
-section{padding:84px 0 0}
-.eyebrow{color:var(--b);font:600 13px ui-monospace,Consolas,monospace;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px}
-h2{font-size:clamp(28px,4vw,42px);letter-spacing:-1.2px;line-height:1.1;font-weight:800;margin-bottom:12px}
-.sub{color:var(--mut);max-width:600px;margin-bottom:38px}
-.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
-.cell{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;overflow:hidden;transition:border-color .25s,transform .25s}
-.cell:hover{border-color:#6d7bff77;transform:translateY(-4px)}
-.cell:before,.card:before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--x,50%) var(--y,0),#6d7bff1f,transparent 60%);opacity:0;transition:.3s;pointer-events:none}
-.cell:hover:before,.card:hover:before{opacity:1}
-.c3{grid-column:span 3}.c2{grid-column:span 2}.c4{grid-column:span 4}
-.ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,#6d7bff33,#34d39922);border:1px solid #6d7bff44;margin-bottom:18px}
-.cell h3{font-size:20px;margin-bottom:8px;letter-spacing:-.3px}
-.cell p{color:var(--mut);font-size:15px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
-.chip{padding:8px 18px;border:1px solid var(--line);background:var(--card);border-radius:99px;color:var(--mut);font:inherit;font-size:14px;cursor:pointer;transition:.2s}
-.chip:hover{color:var(--txt);border-color:#6d7bff77}
-.chip.on{background:var(--a);border-color:var(--a);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
-.card{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;overflow:hidden;transition:border-color .25s,transform .25s}
-.card:hover{border-color:#6d7bff88;transform:translateY(-4px)}
-.card.hide{display:none}
-.card.big{grid-column:1/-1;background:linear-gradient(120deg,#6d7bff1f,var(--card) 60%);border-color:#6d7bff55}
-.card h3{font-size:19px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;letter-spacing:-.3px}
-.card p{color:var(--mut);font-size:14.5px;flex:1}
-.bd{font-size:11.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#a5afff;background:#6d7bff1c;border-radius:99px;padding:3px 11px}
-.meta{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--mut)}
-.meta i{font-style:normal;border:1px solid var(--line);border-radius:8px;padding:2px 10px;background:#0b0d14}
-.meta .rel{color:var(--b);border-color:#34d39944}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
-.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;counter-increment:s;position:relative}
-.step:before{content:"0" counter(s);font:700 38px/1 ui-monospace,Consolas,monospace;background:linear-gradient(135deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent;display:block;margin-bottom:16px}
-.step h3{font-size:18px;margin-bottom:6px}.step p{color:var(--mut);font-size:14.5px}
-.tech{display:flex;flex-wrap:wrap;gap:12px}
-.tech div{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);padding:10px 18px 10px 12px;border-radius:14px;font-size:14.5px;transition:.2s}
-.tech div:hover{border-color:#6d7bff77;transform:translateY(-3px)}
-.tech img{width:28px;height:28px}
-.cta{position:relative;text-align:center;border:1px solid #6d7bff55;border-radius:28px;padding:68px 24px;background:radial-gradient(ellipse at 50% 0,#6d7bff33,transparent 70%),var(--card);overflow:hidden}
-.cta .sub{margin:0 auto 30px}
-footer{margin-top:84px;border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-size:14px}
-footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
-.rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
-@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:64px}.term{transform:none}.stats,.steps{grid-template-columns:1fr 1fr}.c3,.c2,.c4{grid-column:span 6}nav ul{display:none}}
-@media(max-width:520px){.stats,.steps{grid-template-columns:1fr}}
+h1,h2,h3{text-wrap:balance}
+.mono{font-family:var(--mono)}
+
+header.top{border-bottom:1px solid var(--line)}
+header.top .w{display:flex;justify-content:space-between;align-items:center;height:64px}
+.brand{font:500 15px var(--mono);text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand svg{display:block}
+nav{display:flex;gap:26px;align-items:center;font-size:15px;color:var(--mute)}
+nav a{text-decoration:none}
+nav a:hover{color:var(--ink)}
+.theme{background:none;border:1px solid var(--line2);color:var(--ink);width:34px;height:34px;display:grid;place-items:center;cursor:pointer}
+.theme:hover{border-color:var(--accent)}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:64px;align-items:center;padding:88px 0 72px}
+.kicker{font:500 13px var(--mono);color:var(--accent);margin-bottom:22px;display:flex;align-items:center;gap:10px}
+.kicker:before{content:"";width:8px;height:8px;background:var(--accent)}
+h1{font-size:clamp(38px,5.2vw,64px);line-height:1.04;letter-spacing:-.035em;font-weight:800;max-width:11em}
+.lead{color:var(--mute);font-size:19px;max-width:30em;margin:26px 0 34px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 22px;font-weight:700;font-size:15.5px;text-decoration:none;border:1px solid var(--ink)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn.main:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.facts{margin-top:40px;display:flex;gap:28px;flex-wrap:wrap;font:400 13px var(--mono);color:var(--mute)}
+.facts b{color:var(--ink);font-weight:500}
+
+figure.map{background:var(--surface);border:1px solid var(--line);padding:22px}
+figure.map svg{display:block;width:100%;height:auto}
+figure.map figcaption{font:400 12px var(--mono);color:var(--mute);margin-top:14px}
+.box{fill:var(--bg);stroke:var(--line2);stroke-width:1.2;transition:stroke .15s,fill .15s}
+.node text{font:500 11.5px var(--mono);fill:var(--ink);pointer-events:none}
+.node.on .box,.node:hover .box{stroke:var(--accent);fill:color-mix(in srgb,var(--accent) 10%,var(--bg))}
+.node.dash .box{stroke-dasharray:4 3}
+.node.dash text{fill:var(--mute)}
+.layer{fill:none;stroke:var(--line2);stroke-width:1}
+.lbl{font:500 10px var(--mono);fill:var(--mute);letter-spacing:.08em}
+.wire{stroke:var(--accent);stroke-width:1.3;fill:none}
+.slab{fill:var(--ink)}
+.slabt{font:700 15px var(--display);fill:var(--bg)}
+.slabs{font:400 10.5px var(--mono);fill:var(--bg);opacity:.7}
+.dotp{fill:var(--accent)}
+
+section{padding:72px 0 0}
+.head{display:grid;grid-template-columns:200px 1fr;gap:24px;margin-bottom:34px;padding-top:22px;border-top:1px solid var(--ink)}
+.head .idx{font:500 13px var(--mono);color:var(--mute);padding-top:6px}
+h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.025em;line-height:1.1;font-weight:800}
+.head p{color:var(--mute);margin-top:10px;max-width:36em}
+.body{margin-left:224px}
+
+.srv{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+.srv div{padding:20px 0;border-top:1px solid var(--line)}
+.srv h3{font-size:19px;margin-bottom:6px;letter-spacing:-.01em}
+.srv p{color:var(--mute);font-size:15.5px}
+
+.rows{list-style:none;border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:150px 1fr 120px 90px;gap:20px;align-items:baseline;padding:16px 8px;border-top:1px solid var(--line);text-decoration:none;transition:background .15s}
+.row:hover,.row.on{background:var(--surface)}
+.row .n{font:500 15px var(--mono)}
+.row:hover .n,.row.on .n{color:var(--accent)}
+.row .d{color:var(--mute);font-size:15.5px}
+.row .p{font:400 12.5px var(--mono);color:var(--mute)}
+.row .v{font:400 12.5px var(--mono);color:var(--accent);text-align:right;min-height:1em}
+.row.base{background:var(--surface)}
+.more{font:400 14px var(--mono);color:var(--mute);margin-top:18px}
+.more a:hover{color:var(--accent)}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;list-style:none}
+.steps li{border-top:2px solid var(--ink);padding-top:14px}
+.steps h3{font-size:17px;margin-bottom:6px}
+.steps p{color:var(--mute);font-size:15px}
+
+dl.stack{display:grid;grid-template-columns:150px 1fr;gap:0}
+dl.stack dt,dl.stack dd{padding:14px 0;border-top:1px solid var(--line)}
+dl.stack dt{font:500 13px var(--mono);color:var(--mute);padding-top:17px}
+dl.stack dd{font-size:16px}
+dl.stack dd span{display:inline-block;margin:0 18px 0 0}
+dl.stack{border-bottom:1px solid var(--line)}
+
+.contact a.big{display:inline-block;font-size:clamp(30px,5vw,56px);font-weight:800;letter-spacing:-.03em;line-height:1.1;text-decoration:none;border-bottom:3px solid var(--accent)}
+.contact a.big:hover{color:var(--accent)}
+.contact ul{list-style:none;display:flex;gap:28px;margin-top:26px;font:400 14px var(--mono);flex-wrap:wrap}
+.contact ul a{color:var(--mute)}.contact ul a:hover{color:var(--accent)}
+.contact p.note{margin-top:18px;color:var(--mute);max-width:34em;font-size:15.5px}
+
+footer{margin-top:96px;border-top:1px solid var(--line);padding:26px 0;font:400 13px var(--mono);color:var(--mute)}
+footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width:960px){
+  .hero{grid-template-columns:1fr;gap:44px;padding-top:56px}
+  .head{grid-template-columns:1fr;gap:6px}.body{margin-left:0}
+  .steps{grid-template-columns:1fr 1fr}
+}
+@media (max-width:680px){
+  nav a:not(.theme){display:none}
+  .srv{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr auto;gap:4px 12px}
+  .row .d{grid-column:1/-1;order:3}
+  .row .p{text-align:right}.row .v{display:none}
+  dl.stack{grid-template-columns:1fr}dl.stack dt{padding-bottom:0;border-top:1px solid var(--line)}dl.stack dd{border-top:0;padding-top:4px}
+  .steps{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div class="orb o1"></div><div class="orb o2"></div>
+<header class="top"><div class="w">
+  <a class="brand" href="#top" id="top">
+    <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" fill="#c92e24"/><path d="M4.5 15.5v-9h5.5v9zm8 0v-9H18v9z" fill="none" stroke="#fff" stroke-width="2"/></svg>overdyn</a>
+  <nav>
+    <a href="#services">Услуги</a><a href="#projects">Проекты</a><a href="#process">Процесс</a><a href="#stack">Стек</a><a href="#contact">Контакты</a>
+    <button class="theme" id="theme" type="button" aria-label="Сменить тему"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2a6 6 0 0 0 0 12z" fill="currentColor"/></svg></button>
+  </nav>
+</div></header>
 
-<nav><div class="in"><a class="logo" href="#"><b>od</b>/overdyn</a>
-<ul><li><a href="#services">Услуги</a></li><li><a href="#projects">Проекты</a></li><li><a href="#process">Процесс</a></li><li><a href="#stack">Стек</a></li><li><a href="#contact">Контакты</a></li></ul></div></nav>
+<main class="w">
+<div class="hero">
+  <div>
+    <div class="kicker">Принимаю заказы</div>
+    <h1>Делаю плагины для Minecraft-серверов</h1>
+    <p class="lead">Java и Kotlin, Paper, Folia, Velocity. Кланы, аукционы, кейсы, авторизация и библиотека, на которой всё это работает.</p>
+    <div class="actions"><a class="btn main" href="#contact">Обсудить задачу</a><a class="btn ghost" href="#projects">Смотреть проекты</a></div>
+    <div class="facts"><span><b>16</b> репозиториев</span><span><b>2500+</b> коммитов</span><span>Minecraft <b>1.8–1.21</b></span></div>
+  </div>
 
-<div class="w">
-<header class="hero">
-<div>
-<span class="tag"><span class="dot"></span>Принимаю заказы</span>
-<h1>Плагины для Minecraft — <span class="g">от идеи до релиза</span></h1>
-<p class="lead">Разрабатываю на Java и Kotlin для Paper, Folia, Velocity и BungeeCord. Мои плагины работают на живых серверах и обновляются через собственную библиотеку.</p>
-<a class="btn p" href="#contact">Обсудить проект →</a><a class="btn s" href="#projects">Смотреть работы</a>
-</div>
-<div class="term"><div class="bar"><i></i><i></i><i></i><span>MarketPlugin.kt</span></div>
-<pre id="code" class="cur"></pre></div>
-</header>
-
-<div class="stats">
-<div class="stat rv"><b data-n="16">0</b><span>плагинов и библиотек</span></div>
-<div class="stat rv"><b data-n="2500" data-s="+">0</b><span>коммитов в экосистеме pnFolder</span></div>
-<div class="stat rv"><b>1.8 → 1.21</b><span>поддерживаемые версии</span></div>
-<div class="stat rv"><b>Folia</b><span>готовность к многопоточности</span></div>
+  <figure class="map">
+    <svg viewBox="0 0 580 420" role="img" aria-labelledby="mt md">
+      <title id="mt">Схема экосистемы pnFolder</title>
+      <desc id="md">Сверху прокси-плагины pnAuth и pnCaptcha, ниже плагины для Paper и Folia, в основании библиотека pnLibrary, к которой подключены все.</desc>
+      <!-- прокси -->
+      <rect class="layer" x="20" y="0" width="520" height="88"/>
+      <text class="lbl" x="34" y="19">ПРОКСИ · VELOCITY, BUNGEECORD</text>
+      <g class="node" data-id="pnAuth"><rect class="box" x="34" y="32" width="241" height="38"/><text x="48" y="56">pnAuth</text></g>
+      <g class="node" data-id="pnCaptcha"><rect class="box" x="285" y="32" width="241" height="38"/><text x="299" y="56">pnCaptcha</text></g>
+      <!-- сервер -->
+      <rect class="layer" x="20" y="116" width="520" height="182"/>
+      <text class="lbl" x="34" y="136">СЕРВЕР · PAPER, FOLIA</text>
+      <g class="node" data-id="pnClans"><rect class="box" x="34" y="148" width="157" height="36"/><text x="48" y="171">pnClans</text></g>
+      <g class="node" data-id="pnMarket"><rect class="box" x="201" y="148" width="157" height="36"/><text x="215" y="171">pnMarket</text></g>
+      <g class="node" data-id="pnCases"><rect class="box" x="368" y="148" width="158" height="36"/><text x="382" y="171">pnCases</text></g>
+      <g class="node" data-id="pnBans"><rect class="box" x="34" y="192" width="157" height="36"/><text x="48" y="215">pnBans</text></g>
+      <g class="node" data-id="pnChat"><rect class="box" x="201" y="192" width="157" height="36"/><text x="215" y="215">pnChat</text></g>
+      <g class="node" data-id="pnTrades"><rect class="box" x="368" y="192" width="158" height="36"/><text x="382" y="215">pnTrades</text></g>
+      <g class="node" data-id="pnRelog"><rect class="box" x="34" y="236" width="157" height="36"/><text x="48" y="259">pnRelog</text></g>
+      <g class="node" data-id="pnNpcs"><rect class="box" x="201" y="236" width="157" height="36"/><text x="215" y="259">pnNpcs</text></g>
+      <g class="node dash" data-id="more"><rect class="box" x="368" y="236" width="158" height="36"/><text x="382" y="259">+ ещё 5</text></g>
+      <!-- связи -->
+      <path class="wire" d="M112 298V330M280 298V330M447 298V330"/>
+      <path class="wire" d="M540 51H560V368H540"/>
+      <rect class="dotp" x="557" y="48" width="6" height="6"/>
+      <!-- библиотека -->
+      <g class="node" data-id="pnLibrary">
+        <rect class="slab" x="20" y="330" width="520" height="76"/>
+        <text class="slabt" x="38" y="360">pnLibrary</text>
+        <text class="slabs" x="38" y="384">обновления · диагностика · метрики · меню · валюта</text>
+      </g>
+    </svg>
+    <figcaption>Как устроена экосистема: каждый плагин подключается к общей библиотеке.</figcaption>
+  </figure>
 </div>
 
 <section id="services">
-<div class="eyebrow rv">Услуги</div><h2 class="rv">Что я делаю</h2><p class="sub rv">От небольшой правки до проекта под ключ.</p>
-<div class="bento">
-<div class="cell c4 rv"><div class="ic">🧩</div><h3>Плагины на заказ</h3><p>Режимы, механики, GUI-меню, экономика, кланы, кейсы, квесты, NPC. Всё под ваш сервер и ваши правила, с настройкой прямо в игре.</p></div>
-<div class="cell c2 rv"><div class="ic">🔄</div><h3>Перенос на новые версии</h3><p>Обновлю старый плагин до актуального Paper, добавлю Folia.</p></div>
-<div class="cell c2 rv"><div class="ic">🛠️</div><h3>Доработка и баги</h3><p>Найду причину лагов и ошибок, добавлю нужные функции.</p></div>
-<div class="cell c4 rv"><div class="ic">🚀</div><h3>Запуск сервера под ключ</h3><p>Подберу и настрою плагины, ядро, права, авторизацию и защиту от ботов. Сервер будет готов к открытию.</p></div>
-</div>
+  <div class="head"><div class="idx">01 / услуги</div><div><h2>Что делаю</h2><p>От небольшой правки до проекта под ключ.</p></div></div>
+  <div class="body"><div class="srv">
+    <div><h3>Плагины на заказ</h3><p>Режимы, механики, меню, экономика, кланы, кейсы, NPC. Всё настраивается прямо в игре.</p></div>
+    <div><h3>Перенос на новые версии</h3><p>Обновлю старый плагин до актуального Paper и добавлю поддержку Folia.</p></div>
+    <div><h3>Доработка и исправление</h3><p>Найду причину лагов и ошибок в чужом плагине, добавлю нужные функции.</p></div>
+    <div><h3>Запуск сервера под ключ</h3><p>Подберу и настрою плагины, права, авторизацию и защиту от ботов.</p></div>
+  </div></div>
 </section>
 
 <section id="projects">
-<div class="eyebrow rv">Работы</div><h2 class="rv">Экосистема pnFolder</h2><p class="sub rv">Плагины, которые работают вместе на общей библиотеке. Вся история разработки открыта на GitHub.</p>
-<div class="chips rv" id="chips"><button class="chip on" data-f="all">Все</button><button class="chip" data-f="lib">Библиотека</button><button class="chip" data-f="paper">Paper</button><button class="chip" data-f="proxy">Прокси</button></div>
-<div class="grid" id="grid">
-<a class="card big rv" data-t="lib" data-repo="pnLibrary" href="https://github.com/pnFolder/pnLibrary"><h3>pnLibrary <span class="bd">основа</span></h3><p>Общая библиотека для Bukkit, Paper, Folia, BungeeCord и Velocity. Обновления с откатом и проверкой SHA-256, диагностика с «чёрным ящиком», метрики, команды без plugin.yml, меню, валюта.</p><div class="meta"><i>Java</i><i>1670+ коммитов</i></div></a>
-<a class="card rv" data-t="paper" data-repo="pnClans" href="https://github.com/pnFolder/pnClans"><h3>pnClans <span class="bd">Paper</span></h3><p>Кланы: роли, казна, дома, склад, прокачка, PvP и клановый чат в одном меню.</p><div class="meta"><i>Kotlin</i><i>180+ коммитов</i></div></a>
-<a class="card rv" data-t="proxy" data-repo="pnAuth" href="https://github.com/pnFolder/pnAuth"><h3>pnAuth <span class="bd">Прокси</span></h3><p>Авторизация для BungeeCord и Velocity: регистрация, вход, встроенный PicoLimbo.</p><div class="meta"><i>Java</i><i>110+ коммитов</i></div></a>
-<a class="card rv" data-t="proxy" data-repo="pnCaptcha" href="https://github.com/pnFolder/pnCaptcha"><h3>pnCaptcha <span class="bd">Velocity</span></h3><p>3D CAPTCHA-шлюз перед входом на сервер. Защита от ботов и атак.</p><div class="meta"><i>Kotlin</i><i>220+ коммитов</i></div></a>
-<a class="card rv" data-t="paper" data-repo="pnMarket" href="https://github.com/pnFolder/pnMarket"><h3>pnMarket <span class="bd">Paper</span></h3><p>GUI-аукцион: несколько валют, комиссии, наборы, настраиваемый интерфейс.</p><div class="meta"><i>Java</i></div></a>
-<a class="card rv" data-t="paper" data-repo="pnCases" href="https://github.com/pnFolder/pnCases"><h3>pnCases <span class="bd">Paper</span></h3><p>Кейсы с анимацией открытия, ключами и настройкой прямо в игре.</p><div class="meta"><i>Java</i></div></a>
-<a class="card rv" data-t="paper" data-repo="pnBans" href="https://github.com/pnFolder/pnBans"><h3>pnBans <span class="bd">Paper</span></h3><p>Модерация: баны, муты, предупреждения, история нарушений.</p><div class="meta"><i>Java</i></div></a>
-<a class="card rv" data-t="paper" data-repo="pnChat" href="https://github.com/pnFolder/pnChat"><h3>pnChat <span class="bd">Paper</span></h3><p>Чат: локальные и важные сообщения, гибкая настройка поведения.</p><div class="meta"><i>Java</i></div></a>
-<a class="card rv" data-t="paper" data-repo="pnTrades" href="https://github.com/pnFolder/pnTrades"><h3>pnTrades <span class="bd">Paper</span></h3><p>Безопасный обмен предметами между игроками через GUI.</p><div class="meta"><i>Java</i></div></a>
-<a class="card rv" data-t="paper" data-repo="pnRelog" href="https://github.com/pnFolder/pnRelog"><h3>pnRelog <span class="bd">Folia</span></h3><p>Combat-tag и защита от выхода из боя. Совместим с Folia.</p><div class="meta"><i>Java</i></div></a>
-<a class="card rv" data-t="paper" data-repo="pnNpcs" href="https://github.com/pnFolder/pnNpcs"><h3>pnNpcs <span class="bd">Paper</span></h3><p>NPC: игроки, жители, мобы, меню, торговля, действия по клику, Java API.</p><div class="meta"><i>1.16.5+</i></div></a>
-<a class="card rv" data-t="paper" href="https://github.com/pnFolder"><h3>Ещё 5 проектов →</h3><p>pnRtp, pnSouls, pnRelics, pnSeller, pnBedWars и документация.</p><div class="meta"><i>github.com/pnFolder</i></div></a>
-</div>
+  <div class="head"><div class="idx">02 / проекты</div><div><h2>Экосистема pnFolder</h2><p>Плагины, которые работают вместе на общей библиотеке. Вся история разработки открыта.</p></div></div>
+  <div class="body">
+    <ul class="rows" id="rows">
+      <li><a class="row base" data-id="pnLibrary" data-repo="pnLibrary" href="https://github.com/pnFolder/pnLibrary"><span class="n">pnLibrary</span><span class="d">Общая библиотека для Bukkit, Paper, Folia, BungeeCord и Velocity: обновления с откатом, диагностика, метрики.</span><span class="p">Java · 1670+</span><span class="v"></span></a></li>
+      <li><a class="row" data-id="pnClans" data-repo="pnClans" href="https://github.com/pnFolder/pnClans"><span class="n">pnClans</span><span class="d">Кланы: роли, казна, дома, склад, прокачка, PvP и клановый чат.</span><span class="p">Kotlin · 180+</span><span class="v"></span></a></li>
+      <li><a class="row" data-id="pnAuth" data-repo="pnAuth" href="https://github.com/pnFolder/pnAuth"><span class="n">pnAuth</span><span class="d">Авторизация для BungeeCord и Velocity со встроенным PicoLimbo.</span><span class="p">Java · 110+</span><span class="v"></span></a></li>
+      <li><a class="row" data-id="pnCaptcha" data-repo="pnCaptcha" href="https://github.com/pnFolder/pnCaptcha"><span class="n">pnCaptcha</span><span class="d">3D CAPTCHA перед входом на сервер, защита от ботов.</span><span class="p">Kotlin · 220+</span><span class="v"></span></a></li>
+      <li><a class="row" data-id="pnMarket" data-repo="pnMarket" href="https://github.com/pnFolder/pnMarket"><span class="n">pnMarket</span><span class="d">Аукцион с меню: несколько валют, комиссии, наборы.</span><span class="p">Java · 48</span><span class="v"></span></a></li>
+      <li><a class="row" data-id="pnCases" data-repo="pnCases" href="https://github.com/pnFolder/pnCases"><span class="n">pnCases</span><span class="d">Кейсы с анимацией открытия и ключами.</span><span class="p">Java · 33</span><span class="v"></span></a></li>
+      <li><a class="row" data-id="pnBans" data-repo="pnBans" href="https://github.com/pnFolder/pnBans"><span class="n">pnBans</span><span class="d">Баны, муты, предупреждения и история нарушений.</span><span class="p">Java · 36</span><span class="v"></span></a></li>
+      <li><a class="row" data-id="pnChat" data-repo="pnChat" href="https://github.com/pnFolder/pnChat"><span class="n">pnChat</span><span class="d">Локальные и важные сообщения, гибкая настройка чата.</span><span class="p">Java · 39</span><span class="v"></span></a></li>
+      <li><a class="row" data-id="pnTrades" data-repo="pnTrades" href="https://github.com/pnFolder/pnTrades"><span class="n">pnTrades</span><span class="d">Безопасный обмен предметами между игроками.</span><span class="p">Java · 34</span><span class="v"></span></a></li>
+      <li><a class="row" data-id="pnRelog" data-repo="pnRelog" href="https://github.com/pnFolder/pnRelog"><span class="n">pnRelog</span><span class="d">Combat-tag и защита от выхода из боя, работает на Folia.</span><span class="p">Java · 27</span><span class="v"></span></a></li>
+      <li><a class="row" data-id="pnNpcs" data-repo="pnNpcs" href="https://github.com/pnFolder/pnNpcs"><span class="n">pnNpcs</span><span class="d">NPC: игроки, жители, мобы, меню, торговля, Java API.</span><span class="p">Java · 9</span><span class="v"></span></a></li>
+    </ul>
+    <p class="more" data-id="more">Ещё: pnRtp, pnSouls, pnRelics, pnSeller, pnBedWars. <a href="https://github.com/pnFolder">Все репозитории →</a></p>
+  </div>
 </section>
 
 <section id="process">
-<div class="eyebrow rv">Процесс</div><h2 class="rv">Как я работаю</h2><p class="sub rv">Просто и без сюрпризов.</p>
-<div class="steps">
-<div class="step rv"><h3>Обсуждение</h3><p>Вы описываете задачу, я уточняю детали и называю срок и цену.</p></div>
-<div class="step rv"><h3>Договорённость</h3><p>Фиксируем, что именно будет сделано. Цена не меняется по ходу работы.</p></div>
-<div class="step rv"><h3>Разработка</h3><p>Показываю промежуточные версии, вы проверяете на тестовом сервере.</p></div>
-<div class="step rv"><h3>Сдача и поддержка</h3><p>Передаю плагин с инструкцией и исправляю найденные ошибки.</p></div>
-</div>
+  <div class="head"><div class="idx">03 / процесс</div><div><h2>Как работаю</h2><p>Без сюрпризов в цене и сроках.</p></div></div>
+  <div class="body"><ol class="steps">
+    <li><h3>Обсуждение</h3><p>Вы описываете задачу, я уточняю детали и называю срок и цену.</p></li>
+    <li><h3>Договорённость</h3><p>Фиксируем, что будет сделано. Цена не меняется по ходу работы.</p></li>
+    <li><h3>Разработка</h3><p>Показываю промежуточные версии, вы проверяете на тестовом сервере.</p></li>
+    <li><h3>Сдача</h3><p>Передаю плагин с инструкцией и исправляю найденные ошибки.</p></li>
+  </ol></div>
 </section>
 
 <section id="stack">
-<div class="eyebrow rv">Стек</div><h2 class="rv">С чем работаю</h2><p class="sub rv">Инструменты, которыми пользуюсь каждый день.</p>
-<div class="tech rv">
-<div><img alt="" src="https://skillicons.dev/icons?i=java">Java</div>
-<div><img alt="" src="https://skillicons.dev/icons?i=kotlin">Kotlin</div>
-<div><img alt="" src="https://skillicons.dev/icons?i=gradle">Gradle</div>
-<div><img alt="" src="https://skillicons.dev/icons?i=maven">Maven</div>
-<div><img alt="" src="https://skillicons.dev/icons?i=git">Git</div>
-<div><img alt="" src="https://skillicons.dev/icons?i=github">GitHub</div>
-<div><img alt="" src="https://skillicons.dev/icons?i=idea">IntelliJ IDEA</div>
-<div><img alt="" src="https://skillicons.dev/icons?i=discord">Discord API</div>
-<div>⛏️ Paper · Folia · Velocity · BungeeCord</div>
-</div>
+  <div class="head"><div class="idx">04 / стек</div><div><h2>С чем работаю</h2></div></div>
+  <div class="body"><dl class="stack">
+    <dt>Языки</dt><dd><span>Java 8–21</span><span>Kotlin</span></dd>
+    <dt>Платформы</dt><dd><span>Paper</span><span>Folia</span><span>Spigot / Bukkit 1.8–1.21</span><span>Velocity</span><span>BungeeCord</span></dd>
+    <dt>Библиотеки</dt><dd><span>Adventure</span><span>Brigadier</span><span>Vault</span><span>bStats</span></dd>
+    <dt>Сборка</dt><dd><span>Gradle</span><span>Maven</span></dd>
+    <dt>Инструменты</dt><dd><span>Git</span><span>GitHub</span><span>IntelliJ IDEA</span></dd>
+  </dl></div>
 </section>
 
-<section id="contact">
-<div class="cta rv"><div class="eyebrow">Контакты</div><h2>Есть задача? Напишите</h2>
-<p class="sub">Расскажите, что нужно сделать. Отвечу, оценю сроки и стоимость.</p>
-<a class="btn p" href="https://discord.gg/rSxZAVW7uC">Написать в Discord</a><a class="btn s" href="https://github.com/overdyn">GitHub</a><a class="btn s" href="https://github.com/pnFolder">pnFolder</a></div>
+<section id="contact" class="contact">
+  <div class="head"><div class="idx">05 / контакты</div><div><h2>Есть задача?</h2></div></div>
+  <div class="body">
+    <a class="big" href="https://discord.gg/rSxZAVW7uC">Написать в Discord →</a>
+    <p class="note">Опишите, что нужно сделать. Отвечу, оценю сроки и стоимость.</p>
+    <ul><li><a href="https://github.com/overdyn">github.com/overdyn</a></li><li><a href="https://github.com/pnFolder">github.com/pnFolder</a></li></ul>
+  </div>
 </section>
-</div>
+</main>
 
-<footer><div class="w"><span>© 2026 overdyn</span><span>Minecraft plugin developer</span></div></footer>
+<footer><div class="w"><span>© 2026 overdyn</span><span>Плагины для Minecraft на Java и Kotlin</span></div></footer>
 
 <script>
-// печатающийся код
-const parts=[['c','// /market открывает аукцион\n'],['k','class '],['t','MarketPlugin'],['',' : '],['t','PnPlugin'],['',' {\n'],['k','  override fun '],['f','onEnable'],['','() {\n    commands.'],['f','register'],['','('],['n','"market"'],['',') {\n      '],['f','openMenu'],['','(player, '],['t','MarketMenu'],['','())\n    }\n    '],['f','metrics'],['','.'],['f','enable'],['','()\n  }\n}\n']];
-const el=document.getElementById('code');
-const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-let pi=0,ci=0,html='';
-function type(){
-  if(pi>=parts.length){return}
-  const [cls,txt]=parts[pi];
-  if(reduce){html+=cls?`<span class="${cls}">${esc(txt)}</span>`:esc(txt);pi++;el.innerHTML=html;return type()}
-  ci++;
-  const cur=txt.slice(0,ci);
-  el.innerHTML=html+(cls?`<span class="${cls}">${esc(cur)}</span>`:esc(cur));
-  if(ci>=txt.length){html+=cls?`<span class="${cls}">${esc(txt)}</span>`:esc(txt);pi++;ci=0}
-  setTimeout(type,18)
+// связь схемы и списка проектов
+const nodes=[...document.querySelectorAll('.node')], rows=[...document.querySelectorAll('[data-id]:not(.node)')];
+function mark(id,on){
+  nodes.forEach(n=>n.classList.toggle('on',on&&n.dataset.id===id));
+  rows.forEach(r=>r.classList.toggle('on',on&&r.dataset.id===id));
 }
-setTimeout(type,500);
-
-// появление при прокрутке + счётчики
-const io=new IntersectionObserver(es=>es.forEach(e=>{
-  if(!e.isIntersecting)return;
-  e.target.classList.add('in');io.unobserve(e.target);
-  const b=e.target.querySelector('[data-n]');
-  if(b){const n=+b.dataset.n,s=b.dataset.s||'';let v=0;const st=Math.max(1,Math.round(n/60));
-    const t=setInterval(()=>{v=Math.min(n,v+st);b.textContent=v+(v===n?s:'');if(v>=n)clearInterval(t)},22)}
-}),{threshold:.15});
-document.querySelectorAll('.rv').forEach(e=>io.observe(e));
-
-// подсветка под курсором
-document.querySelectorAll('.card,.cell').forEach(c=>c.addEventListener('pointermove',e=>{
-  const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}));
-
-// фильтры
-document.getElementById('chips').addEventListener('click',e=>{
-  const b=e.target.closest('.chip');if(!b)return;
-  document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));
-  const f=b.dataset.f;
-  document.querySelectorAll('#grid .card').forEach(c=>c.classList.toggle('hide',f!=='all'&&c.dataset.t!==f));
+[...nodes,...rows].forEach(el=>{
+  el.addEventListener('mouseenter',()=>mark(el.dataset.id,true));
+  el.addEventListener('mouseleave',()=>mark(el.dataset.id,false));
 });
-
-// свежие релизы с GitHub (если API недоступен, остаётся статика)
-document.querySelectorAll('#grid .card[data-repo]').forEach(c=>{
-  fetch(`https://api.github.com/repos/pnFolder/${c.dataset.repo}/releases/latest`).then(r=>r.ok?r.json():null).then(j=>{
-    if(j&&j.tag_name){const i=document.createElement('i');i.className='rel';i.textContent=j.tag_name;c.querySelector('.meta').appendChild(i)}
-  }).catch(()=>{});
+nodes.forEach(n=>{ if(n.dataset.id!=='more'){n.style.cursor='pointer';n.addEventListener('click',()=>{
+  const r=document.querySelector('.row[data-id="'+n.dataset.id+'"]'); if(r) r.scrollIntoView({behavior:'smooth',block:'center'});});}});
+// тема
+const root=document.documentElement, btn=document.getElementById('theme');
+const saved=localStorage.getItem('theme'); if(saved) root.dataset.theme=saved;
+btn.addEventListener('click',()=>{
+  const dark=root.dataset.theme? root.dataset.theme==='dark' : matchMedia('(prefers-color-scheme:dark)').matches;
+  root.dataset.theme=dark?'light':'dark'; localStorage.setItem('theme',root.dataset.theme);
+});
+// версии последних релизов
+document.querySelectorAll('.row[data-repo]').forEach(r=>{
+  fetch('https://api.github.com/repos/pnFolder/'+r.dataset.repo+'/releases/latest').then(x=>x.ok?x.json():null)
+   .then(j=>{ if(j&&j.tag_name) r.querySelector('.v').textContent=j.tag_name.replace(/-.*$/,''); }).catch(()=>{});
 });
 </script>
 </body>
